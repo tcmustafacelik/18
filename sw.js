@@ -1,6 +1,6 @@
 /* 18 · çevrimdışı açılış: uygulamanın kendisi ve kütüphaneler telefonda saklanır.
    Veriler (GitHub API) asla önbelleğe alınmaz; onlar zaten uygulamanın kendi cihaz deposunda durur. */
-const AD = "18-v23";
+const AD = "18-v24";
 const SES_AD = "18-ses-kalici";   /* S1148: çevrimdışı ses paketleri (lib/vosk, lib/piper; ~130 MB) sürüm değişince silinmez */
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(AD).then(c => c.addAll(["./", "./manifest.webmanifest", "./icon-m18-192.png", "./kisayol2-soru.png", "./kisayol2-antk.png", "./fonts/LiberationSerif-Regular.ttf", "./fonts/LiberationSerif-Bold.ttf", "./fonts/LiberationSans-Regular.ttf", "./fonts/LiberationSans-Bold.ttf"])).catch(() => {})); });
 self.addEventListener("activate", e => e.waitUntil((async () => { for(const k of await caches.keys()) if(k !== AD && k !== SES_AD) await caches.delete(k); await self.clients.claim(); })()));
