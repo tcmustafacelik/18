@@ -1,12 +1,12 @@
 {
   "name": "18",
   "short_name": "18",
-  "description": "Belge ve kayıt arşivi",
+  "description": "Birlik belge merkezi",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#EEF2F1",
-  "theme_color": "#1D606A",
+  "background_color": "#F3F1EC",
+  "theme_color": "#F3F1EC",
   "icons": [
     {
       "src": "icon-m18-192.png",
