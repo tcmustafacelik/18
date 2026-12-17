@@ -326,9 +326,19 @@ input.gz{-webkit-text-security:disc}</style></head>
   /* açılış sırası */
   const h = location.hash || "", tok = ls.al("18-gh-token"), eski = await al("html");
   if ((/^#[km](=|[A-HJ-NP-Za-km-np-z2-9]{15}$)/.test(h) || /^#[pq][A-HJ-NP-Za-km-np-z2-9]{15}$/.test(h)) && !(tok && eski)) return linkleAc(h);   /* link: PIN burada sorulur, uygulama bir daha sormaz */
-  if (eski) {   /* saklanan sürüm hemen açılır; yenisi arka planda iner, bir sonraki açılışta kullanılır */
-    if (tok) { const d0 = await al("depo"); indir(tok, [...new Set([d0 || VERI, VERI, PAY])]).catch(() => {}); }
-    return ac(eski); }
+  if (eski) {   /* saklanan sürüm hemen açılır; yenisi arka planda iner */
+    if (!tok) return ac(eski);
+    const d0 = await al("depo"), yeni = indir(tok, [...new Set([d0 || VERI, VERI, PAY])]).catch(() => null);
+    ac(eski);
+    /* S1290: yeni sürüm indiyse beklemeden kullanılır. Ekrana henüz dokunulmadıysa sayfa kendiliğinden yenilenir;
+       dokunulduysa yarım iş bozulmasın diye uygulamanın "Yeni sürüm hazır · Yenile" uyarısı çıkar. */
+    let dokundu = false; setTimeout(() => { for (const t of ["pointerdown", "keydown"]) window.addEventListener(t, () => { dokundu = true; }, { capture: true, passive: true }); }, 0);
+    const h2 = await yeni, s2 = surum(h2), k = "18-yuklenen-surum";
+    if (!h2 || !(s2 > surum(eski))) return;
+    let tekrar = null; try { tekrar = sessionStorage.getItem(k); sessionStorage.setItem(k, String(s2)); } catch (e) {}
+    if (!dokundu && !window.A18_MESGUL && tekrar !== String(s2)) return location.reload();
+    try { navigator.serviceWorker.dispatchEvent(new MessageEvent("message", { data: { tip: "yeni-surum" } })); } catch (e) {}
+    return; }
   if (tok) { try { return ac(await indir(tok, [VERI, PAY])); } catch (e) { return kapi(e.message === "401" ? "Bu cihazdaki anahtar geçersiz." : "Uygulama indirilemedi (" + e.message + ")."); } }
   if (isOku()) return isBekle();
   kapi();
